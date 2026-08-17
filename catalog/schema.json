@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-market.pages.dev/schemas/plugin-registry.json",
+  "title": "DSH Plugin Registry Snapshot",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "source", "count", "items"],
+  "properties": {
+    "schemaVersion": {"type": "integer", "minimum": 1},
+    "generatedAt": {"type": "string", "format": "date-time"},
+    "source": {"type": "string"},
+    "count": {"type": "integer", "minimum": 0},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "fullName", "url", "detailUrl"],
+        "properties": {
+          "name": {"type": "string"},
+          "fullName": {"type": "string"},
+          "description": {"type": ["string", "null"]},
+          "url": {"type": "string", "format": "uri"},
+          "homepage": {"type": ["string", "null"], "format": "uri"},
+          "detailUrl": {"type": "string", "format": "uri"},
+          "topics": {"type": "array", "items": {"type": "string"}},
+          "language": {"type": ["string", "null"]},
+          "license": {"type": ["string", "null"]},
+          "stars": {"type": "integer", "minimum": 0},
+          "forks": {"type": "integer", "minimum": 0},
+          "projectType": {"type": ["string", "null"]},
+          "category": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}
