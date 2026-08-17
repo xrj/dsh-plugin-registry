@@ -21,12 +21,11 @@ with open("catalog/plugins.json", encoding="utf-8") as file:
     registry = json.load(file)
 
 for item in registry["items"]:
-    print(item["name"], item["detailUrl"])
+    print(item["name"], item["url"])
 ```
 
 ## 数据说明
 
-目录来自公开 GitHub 项目元数据。项目原始代码、名称、图标和许可证仍归各自作者所有；本仓库不代表 DeepSeek 官方，也不替代项目原始文档。
+目录来自公开 GitHub 项目元数据。项目原始代码、名称、图标和许可证仍归各自作者所有；本仓库不代表 DeepSeek 官方，也不替代项目原始文档。站内可视化浏览入口统一放在本 README 顶部，避免在数据快照中重复堆叠外链。
 
 发现项目后，建议先查看仓库 README 和贡献规范，再从项目原始地址安装或提交问题。
-

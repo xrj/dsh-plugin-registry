@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://dsh-market.pages.dev/schemas/plugin-registry.json",
+  "$id": "https://github.com/xrj/dsh-plugin-registry/blob/main/catalog/schema.json",
   "title": "DSH Plugin Registry Snapshot",
   "type": "object",
   "required": ["schemaVersion", "generatedAt", "source", "count", "items"],
@@ -13,14 +13,13 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name", "fullName", "url", "detailUrl"],
+        "required": ["name", "fullName", "url"],
         "properties": {
           "name": {"type": "string"},
           "fullName": {"type": "string"},
           "description": {"type": ["string", "null"]},
           "url": {"type": "string", "format": "uri"},
           "homepage": {"type": ["string", "null"], "format": "uri"},
-          "detailUrl": {"type": "string", "format": "uri"},
           "topics": {"type": "array", "items": {"type": "string"}},
           "language": {"type": ["string", "null"]},
           "license": {"type": ["string", "null"]},

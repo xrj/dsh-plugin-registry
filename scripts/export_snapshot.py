@@ -6,16 +6,6 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from urllib.parse import quote
-
-
-SITE_BASE = "https://dsh-market.pages.dev"
-
-
-def detail_url(item: dict) -> str:
-    """根据目录条目的稳定 slug 生成站内详情地址。"""
-    slug = item.get("detailSlug") or item.get("slug") or item.get("name")
-    return f"{SITE_BASE}/plugins/{quote(str(slug).strip('/'))}/"
 
 
 def normalize(item: dict) -> dict:
@@ -26,7 +16,6 @@ def normalize(item: dict) -> dict:
         "description": item.get("description"),
         "url": item.get("url"),
         "homepage": item.get("homepage"),
-        "detailUrl": detail_url(item),
         "topics": item.get("topics") or [],
         "language": item.get("language"),
         "license": item.get("license"),
